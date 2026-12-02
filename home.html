@@ -1,0 +1,492 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AR Denim — Minimalist Denim</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f8fa;
+      --text: #14171c;
+      --muted: #5e6673;
+      --border: #e5e8ee;
+      --accent: #14171c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 110px;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: auto;
+      padding: 0 24px;
+    }
+
+    /* NAVBAR */
+    .main-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      height: 75px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-button {
+      background: var(--text);
+      color: white !important;
+      padding: 10px 20px;
+      border-radius: 5px;
+    }
+
+    .nav-button:hover {
+      background: #444;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 155px 0 85px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      font-weight: 700;
+      color: #777;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: #888;
+    }
+
+    .hero-content > p {
+      color: var(--muted);
+      max-width: 430px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: white;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #444;
+    }
+
+    .btn-outline {
+      display: inline-block;
+      padding: 11px 22px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface);
+    }
+
+    .hero-info {
+      display: flex;
+      gap: 45px;
+      margin-top: 45px;
+    }
+
+    .hero-info div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-info strong {
+      font-size: 1.1rem;
+    }
+
+    .hero-info span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-visual {
+      position: relative;
+      height: 500px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #eee;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: rgba(255,255,255,0.94);
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .hero-label span {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+    }
+
+    .hero-label h3 {
+      margin: 5px 0;
+    }
+
+    .hero-label p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* COLLECTION */
+    .collection {
+      padding: 75px 0;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 25px;
+      background: white;
+      transition: 0.3s;
+    }
+
+    .item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+    }
+
+    .item h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .item p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 780px) {
+      .hero {
+        padding: 125px 0 55px;
+      }
+
+      .hero-grid,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        gap: 35px;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      .hero-visual {
+        height: 400px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 18px;
+      }
+
+      .navbar {
+        height: 65px;
+      }
+
+      .logo {
+        font-size: 1.05rem;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 0.78rem;
+      }
+
+      .nav-button {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 115px;
+      }
+
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+
+      .hero-visual {
+        height: 340px;
+      }
+
+      .hero-info {
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="main-header">
+    <div class="container navbar">
+
+      <a href="#home" class="logo">
+        AR DENIM
+      </a>
+
+     <nav class="nav-links">
+  <a href="#home">Home</a>
+  <a href="#koleksi">Koleksi</a>
+  <a href="#kontak">Kontak</a>
+</nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div class="hero-content">
+
+         
+
+          <h1>
+            EKSPRESIKAN DIRI MU<br>
+            <span>DENGAN DENIM MU</span>
+          </h1>
+
+          <p>
+            Temukan kenyamanan dan gaya dalam satu potongan.
+            Denim berkualitas dengan desain minimalis untuk
+            menemani setiap aktivitasmu.
+          </p>
+
+          
+
+          
+
+        <div class="hero-visual">
+
+          <img
+            src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=1000"
+            alt="Premium denim jeans"
+          >
+
+          <div class="hero-label">
+            <span>FEATURED COLLECTION</span>
+            <h3>AR Denim</h3>
+            <p>Starting from Rp 250.000</p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+   
+<!-- COLLECTION -->
+<section id="koleksi" class="collection">
+  <div class="container">
+
+    <h2 class="section-title">Koleksi Terbaru</h2>
+
+    <div class="grid-3">
+
+      <!-- PRODUK 1 -->
+      <article class="item">
+        <div class="product-image">
+          <img
+            src="koleksi 1 .jpg"
+            alt="AR Straight Dark"
+          >
+        </div>
+        <h3>AR Denim midnight</h3>
+        <p>Potongan Wide Leg dengan warna biru gelap.</p>
+        <div class="price">Rp 250.000</div>
+      </article>
+
+      <!-- PRODUK 2 -->
+      <article class="item">
+        <div class="product-image">
+          <img
+            src="koleksi 2.jpg"
+            alt="AR Relaxed Blue"
+          >
+        </div>
+        <h3>AR Denim Skyline Blue</h3>
+        <p>Warna hitam pekat dengan model elegan.
+        </p>
+        <div class="price">Rp 255.000</div>
+      </article>
+
+      <!-- PRODUK 3 -->
+      <article class="item">
+        <div class="product-image">
+          <img
+            src="koleksi 3.jpg"
+            alt="AR Tapered Black"
+          >
+        </div>
+        <h3>AR Denim Shadow Black</h3>
+        <p>Potongan longgar nyaman untuk aktivitas santai.</p>
+        <div class="price">Rp 299.000</div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- FOOTER -->
+  <footer id="kontak">
+    <div class="container footer-inner">
+      <span>AR DENIM</span>
+      <span>@ardenim.id · halo@ardenim.id</span>
+    </div>
+  </footer>
+
+</body>
+</html>
